@@ -1,0 +1,93 @@
+// This is your Prisma schema file
+// learn more: https://pris.ly/d/prisma-schema
+
+generator client {
+ provider = "prisma-client-js"
+  moduleFormat = "cjs"
+  engineType = "binary"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String   @unique
+  password  String
+  role      Role     @default(user)
+  createdAt DateTime @default(now())
+
+  bookings  Booking[]
+  adminLogs AdminLog[]
+}
+
+model Court{
+  id          Int      @id @default(autoincrement())
+  name        String
+  description String
+  location    String?
+  createdAt   DateTime @default(now())
+}
+
+model Car{
+  id           Int      @id @default(autoincrement())
+  brand        String
+  model        String
+  category     String
+  pricePerDay  Float
+  image        String
+  available    Boolean  @default(true)
+  createdAt    DateTime @default(now())
+
+  bookings     Booking[]
+  availability Availability[]
+}
+
+model Booking {
+  id         Int      @id @default(autoincrement())
+  userId     Int
+  carId      Int
+  pickupDate DateTime
+  returnDate DateTime
+  totalPrice Float
+  status     BookingStatus @default(pending)
+  createdAt  DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+  car  Car  @relation(fields: [carId], references: [id])
+}
+
+
+model Availability{
+  id        Int      @id @default(autoincrement())
+  carId     Int
+  date      DateTime
+  available Boolean  @default(true)
+
+  car Car @relation(fields: [carId], references: [id])
+}
+
+
+model AdminLog {
+  id        Int      @id @default(autoincrement())
+  adminId   Int
+  action    String
+  target    String
+  createdAt DateTime @default(now())
+
+  admin User @relation(fields: [adminId], references: [id])
+}
+
+enum Role{
+  user
+  admin
+}
+
+enum BookingStatus {
+  pending
+  confirmed
+  cancelled
+  completed
+}

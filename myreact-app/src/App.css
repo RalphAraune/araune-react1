@@ -1,0 +1,76 @@
+/* ROOT CONTAINER */
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+/* GLOBAL BOX MODEL */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* BODY RESET */
+
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+/* RESPONSIVE IMAGES */
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* RESPONSIVE VIDEO */
+
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* REMOVE DEFAULT LIST SPACING */
+
+ul, ol {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+/* RESPONSIVE CONTAINERS */
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: auto;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+/* MOBILE PADDING */
+
+@media (max-width: 768px) {
+  .container {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+/* TABLET */
+
+@media (max-width: 1024px) {
+  .container {
+    max-width: 900px;
+  }
+}
